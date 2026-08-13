@@ -36,9 +36,9 @@ Once the scan is complete you should probably do these things:
 
 ## ignore groups or accounts
 
-To reduce output noise in the case that a group shouldn't be monitored, or when a group wishes to be monitored but will accept an otherwise flagged account, the tool accepts a configuration file. Run the tool once with the `--create_config` flag. With a text editor you can cause the tool to ignore groups by changing `monitor_group` to `false`. Within each group, you can ignore an account by changing `report` to `false`.
+To reduce output noise in the case that a group shouldn't be monitored, or when a group wishes to be monitored but will accept an otherwise flagged account, the tool accepts a configuration file. Run the tool once with the `--create-config` flag. With a text editor you can cause the tool to ignore groups by changing `monitor_group` to `false`. Within each group, you can ignore an account by changing `report` to `false`.
 
-The config file will contain sensitive information, so it should be stored on secure media. Writing config files is off by default for this reason. If a config file exists, it will be updated even without the `--create_config` flag.
+The config file will contain sensitive information, so it should be stored on secure media. Writing config files is off by default for this reason. If a config file exists, it will be updated even without the `--create-config` flag.
 
 ## discussion
 

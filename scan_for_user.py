@@ -11,17 +11,19 @@ parser.add_argument('--tag', default="")
 parser.add_argument('--uuid', default="")
 parser.add_argument('--safety', default="")
 parser.add_argument('--config', type=Path, default="config.yaml")
-parser.add_argument('--create_config', action='store_true')
+parser.add_argument('--create-config', action='store_true')
+parser.add_argument('--dry-run', action='store_false')
 args = parser.parse_args()
 
 def main():
     save_config = args.create_config
+
     new_config = True
     config = {}
     if args.config.exists():
         with open(args.config, 'r') as config_file:
             config = yaml.safe_load(config_file)
-        save_config = True  # always update the fconfig it it already exists
+        save_config = args.dry_run  # always update the fconfig it it already exists
         new_config = False
     cleanup_config(config)
 
@@ -84,7 +86,7 @@ def main():
             print('This file contains sensitive information, make sure it is stored on secure media.')
         with open(args.config, 'w') as config_file:
             yaml.dump(config, config_file, default_flow_style=False)
-
+        
 
 if __name__ == "__main__":
     main()
