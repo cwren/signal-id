@@ -85,9 +85,9 @@ def signal_address(contact):
         return 'Unknown'
     
 class Directory():
-    def __init__(self, signal):
-        self.identites = signal.list_indentities()
-        self.contacts = signal.get_contacts()
+    def __init__(self, signal, all_recipients=False):
+        self.identites = signal.list_identities()
+        self.contacts = signal.get_contacts(all_recipients=all_recipients)
         self.initialize_contact_list()
 
 

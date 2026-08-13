@@ -6,12 +6,13 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--url', default="http://localhost:8080")
 parser.add_argument('--phone', required=True)
 parser.add_argument('--show-safety', action="store_true")
+parser.add_argument('--all-recipients', action='store_true')
 args = parser.parse_args()
 
 def main():
     print("Hello from signal-id!")
     signal = SignalCliRestApi(args.url, args.phone)
-    directory = Directory(signal)
+    directory = Directory(signal, args.all_recipients)
     for contact in directory.contacts:
         record = f'{contact['display_name']} / address: {contact['address']}'
         if args.show_safety:
