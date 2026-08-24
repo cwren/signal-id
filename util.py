@@ -113,7 +113,7 @@ class Directory():
         for contact in self.contacts:
             if contact['uuid'] in safety_by_uuid:
                 contact['safety_number'] = safety_by_uuid[contact['uuid']]
-            elif contact['number'] in safety_by_number:
+            elif contact['number'] and contact['number'] in safety_by_number:
                 contact['safety_number'] = safety_by_number[contact['number']]
             else:
                 contact['safety_number'] = 'Unknown'
@@ -133,4 +133,4 @@ class Directory():
 
 
     def in_group(self, contact, group):
-        return contact['address'] in group['members'] or contact['number'] in group['members']
+        return contact['uuid'] in group['members'] or contact['number'] in group['members']
