@@ -50,7 +50,6 @@ def main():
     signal = SignalCliRestApi(args.url, args.phone)
     directory = Directory(signal, args.all_recipients)
 
-    groups = signal.list_groups()
     in_contacts = False
     for contact in directory.contacts:
         tag_bag = ' '.join([
@@ -68,15 +67,15 @@ def main():
             print(f'\tsafety number: {contact['safety_number']}')
 
             in_groups = False
-            for group in groups:
-                if contact['uuid'] in group['members']:
+            for group in directory.groups:
+                if directory.in_group(contact, group):
                     if should_report_contact_in_group(config, group, contact):
                         print(f'\tis in group {group['name']}')
                         in_groups = True
             if not in_groups:
                 print('\tnot found in any monitored group')
                 
-    trim_config(config, directory, groups)
+    trim_config(config, directory)
 
     if not in_contacts:
         print('no matching contacts found')

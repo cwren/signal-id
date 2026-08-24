@@ -51,8 +51,8 @@ def should_report_contact_in_group(config, group, contact):
         return False
 
 
-def trim_config(config, directory, groups):
-    valid_gids = [ group['internal_id'] for group in groups ]
+def trim_config(config, directory):
+    valid_gids = directory.groups_by_id.keys()
     valid_uids = [ contact['uuid'] for contact in directory.contacts ]
 
     config['groups'] = { gid: data for gid, data in config['groups'].items() if gid in valid_gids }
@@ -88,7 +88,13 @@ class Directory():
     def __init__(self, signal, all_recipients=False):
         self.identites = signal.list_identities()
         self.contacts = signal.get_contacts(all_recipients=all_recipients)
+        self.groups = signal.list_groups()
         self.initialize_contact_list()
+        self.initialize_group_list()
+
+
+    def initialize_group_list(self):
+        self.groups_by_id = { g['internal_id']: g for g in self.groups }
 
 
     def initialize_contact_list(self):
@@ -124,3 +130,7 @@ class Directory():
             # if full safety number, make sure half isn't ours, then search for both halves
             probes = [ p for p in [probe_input[:35], probe_input[-35:]] if p != self.my_safety_number ]
         return any([p == contact['safety_number'] for p in probes])
+
+
+    def in_group(self, contact, group):
+        return contact['address'] in group['members'] or contact['number'] in group['members']
