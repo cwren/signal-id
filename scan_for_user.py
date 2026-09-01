@@ -14,6 +14,7 @@ parser.add_argument('--config', type=Path, default="config.yaml")
 parser.add_argument('--create-config', action='store_true')
 parser.add_argument('--dry-run', action='store_false')
 parser.add_argument('--all-recipients', action='store_true')
+parser.add_argument('--nickname', action='store_true')
 args = parser.parse_args()
 
 def main():
@@ -48,7 +49,7 @@ def main():
         print(f'searching for a contact with a tag: {args.tag}')
 
     signal = SignalCliRestApi(args.url, args.phone)
-    directory = Directory(signal, args.all_recipients)
+    directory = Directory(signal, all_recipients=args.all_recipients, prefer_nickname=args.nickname)
 
     in_contacts = False
     for contact in directory.contacts:

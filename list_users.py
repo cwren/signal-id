@@ -12,12 +12,13 @@ parser.add_argument('--all-recipients', action='store_true')
 parser.add_argument('--include-unknowns', action='store_true')
 parser.add_argument('--group', default=None)
 parser.add_argument('--csv', type=Path, default=None)
+parser.add_argument('--nickname', action='store_true')
 
 args = parser.parse_args()
 
 def main():
     signal = SignalCliRestApi(args.url, args.phone)
-    directory = Directory(signal, args.all_recipients)
+    directory = Directory(signal, all_recipients=args.all_recipients, prefer_nickname=args.nickname)
     group = directory.groups_by_id.get(args.group)
     result = []
     for contact in directory.contacts:

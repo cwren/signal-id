@@ -59,19 +59,15 @@ def trim_config(config, directory):
     for gid in config['groups']:
         config['groups'][gid]['warnings'] = { uid: data for uid, data in config['groups'][gid]['warnings'].items() if uid in valid_uids }
 
-
-def display_name(contact):
-    if contact['nickname']['name']:
-        return contact['nickname']['name']
-    if contact['nickname']['given_name'] or contact['nickname']['family_name']:
-        return f'{contact['nickname']['given_name']} {contact['nickname']['family_name']}'
-    if contact['name']:
-        return contact['name']
-    if contact['profile_name']:
-        return contact['profile_name']
-    if contact['profile']['given_name'] or contact['profile']['lastname']:
-        return f'{contact['profile']['given_name']} {contact['profile']['lastname']}'
-    return 'Unknown'
+def construct_name_from_parts(parts):
+    first = parts['given_name']
+    last = parts['family_name'] if 'family_name' in parts else parts['lastname']
+    if first and last:
+        return f'{first} {last}'
+    elif first:
+        return first
+    else:
+        return last
 
 
 def signal_address(contact):
@@ -85,7 +81,8 @@ def signal_address(contact):
         return 'Unknown'
     
 class Directory():
-    def __init__(self, signal, all_recipients=False):
+    def __init__(self, signal, all_recipients=False, prefer_nickname=False):
+        self.prefer_nickname = prefer_nickname
         self.identites = signal.list_identities()
         self.contacts = signal.get_contacts(all_recipients=all_recipients)
         self.groups = signal.list_groups()
@@ -117,7 +114,7 @@ class Directory():
                 contact['safety_number'] = safety_by_number[contact['number']]
             else:
                 contact['safety_number'] = 'Unknown'
-            contact['display_name'] = display_name(contact)
+            contact['display_name'] = self.display_name(contact)
             contact['address'] = signal_address(contact)
             
 
@@ -134,3 +131,16 @@ class Directory():
 
     def in_group(self, contact, group):
         return contact['uuid'] in group['members'] or contact['number'] in group['members']
+
+    
+    def display_name(self, contact):
+        if self.prefer_nickname and (contact['nickname']['given_name'] or contact['nickname']['family_name']):
+            return construct_name_from_parts(contact['nickname'])
+        elif contact['profile']['given_name'] or contact['profile']['lastname']:
+            return construct_name_from_parts(contact['profile'])
+        elif contact['nickname']['given_name'] or contact['nickname']['family_name']:
+            return construct_name_from_parts(contact['nickname'])
+        elif contact['name']:
+            return contact['name']
+        else:
+            return 'Unknown'
