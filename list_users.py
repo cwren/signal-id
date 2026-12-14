@@ -39,6 +39,7 @@ def main():
     if args.csv:
         with open(args.csv, 'w', newline='', encoding='utf-8') as file:
             writer = csv.writer(file)
+            writer.writerow(['Signal Handle', 'Safety Number', 'UUID'])
             writer.writerows(result)
 
 if __name__ == "__main__":

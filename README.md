@@ -17,12 +17,12 @@ This script scans your contacts for a given tag or UUID. If it finds a user with
 Start the REST wrapper around signal-cli:
 ```
  mkdir $HOME/.local/share/signal-rest
- docker run --detach --name signal-rest -p 8080:8080 \                 
+ docker run --detach --name signal-rest -p 8081:8080 \                 
       --volume $HOME/.local/share/signal-rest:/home/.local/share/signal-cli \
       -e 'MODE=native' bbernhard/signal-cli-rest-api:0.100
 ```
 
-Register the client as a linked device by scanning the [registration QR code](http://localhost:8080/v1/qrcodelink?device_name=signal-api) in the signal app.
+Register the client as a linked device by scanning the [registration QR code](http://localhost:8081/v1/qrcodelink?device_name=signal-rest) in the signal app.
 
 Run the app to scan for people who have "REMOVED" in their note field:
 ```
