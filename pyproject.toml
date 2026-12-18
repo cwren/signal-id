@@ -5,8 +5,10 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "pillow>=13.0.0",
     "pysignalclirestapi",
     "pyyaml>=6.0.3",
+    "requests>=2.34.2",
 ]
 
 [tool.uv.sources]
